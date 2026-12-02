@@ -29,13 +29,17 @@ const { caseStudy } = Astro.props;
       class="flex flex-col items-center gap-14 px-6 sm:px-10"
       padded={false}
     >
-      <div class="rounded-lg overflow-hidden drop-shadow-2xl max-w-2/3">
-        <img
-          src={"/assets/case-studies/" + caseStudy.img}
-          alt="Platforma LyneoData prezentowana na ekranie"
-          class="relative z-10 object-contain rounded-lg scale-95 group-hover:scale-105 transition-transform duration-500"
-        />
-      </div>
+      {
+        caseStudy.img && (
+          <div class="rounded-lg overflow-hidden drop-shadow-2xl max-w-2/3">
+            <img
+              src={"/assets/case-studies/" + caseStudy.img}
+              alt="Platforma LyneoData prezentowana na ekranie"
+              class="relative z-10 object-contain rounded-lg scale-95 group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+        )
+      }
       <div class="text-lg text-justify max-w-3/4">
         <div
           class="prose:font-poppins

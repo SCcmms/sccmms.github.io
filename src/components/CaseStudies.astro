@@ -4,7 +4,9 @@ import PageHero from "./PageHero.astro";
 import SiteFooter from "./SiteFooter.astro";
 import { getCollection } from "astro:content";
 
-const caseStudies = await getCollection("caseStudies");
+const caseStudies = (await getCollection("caseStudies")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 ---
 
 <main class="overflow-hidden bg-white font-poppins text-ink">
@@ -28,13 +30,15 @@ const caseStudies = await getCollection("caseStudies");
             href={"/nasze-projekty/" + study.data.href}
             class="flex flex-col items-center gap-12 cursor-pointer group lg:max-w-2/3"
           >
-            <div class="rounded-lg overflow-hidden drop-shadow-2xl max-w-2/3">
-              <img
-                src={"/assets/case-studies/" + study.data.img}
-                alt="Platforma LyneoData prezentowana na ekranie"
-                class="relative z-10 object-contain rounded-lg scale-95 group-hover:scale-105 transition-transform duration-500"
-              />
-            </div>
+            {study.data.img && (
+              <div class="rounded-lg overflow-hidden drop-shadow-2xl max-w-2/3">
+                <img
+                  src={"/assets/case-studies/" + study.data.img}
+                  alt="Platforma LyneoData prezentowana na ekranie"
+                  class="relative z-10 object-contain rounded-lg scale-95 group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            )}
             <h2 class="text-5xl md:text-6xl font-bold text-primary text-center">
               {study.data.title}
             </h2>

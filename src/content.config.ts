@@ -8,8 +8,9 @@ const caseStudies = defineCollection({
     title: z.string(),
     subtitle: z.string().optional(),
     note: z.string().optional(),
-    img: z.string(),
+    img: z.string().optional(),
     href: z.string(),
+    order: z.number().int(),
   }),
 });
 
