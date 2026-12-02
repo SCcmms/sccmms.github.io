@@ -1,5 +1,6 @@
 ---
 import Container from "./Container.astro";
+import CtaLink from "./CtaLink.astro";
 import PageHero from "./PageHero.astro";
 import SiteFooter from "./SiteFooter.astro";
 import type { CaseStudyType } from "@/data/case-studies/case-study";
@@ -10,48 +11,65 @@ interface Props {
 }
 
 const { caseStudy } = Astro.props;
+const cover = caseStudy.img && "/assets/case-studies/" + caseStudy.img;
 ---
 
 <main class="overflow-hidden bg-white font-poppins text-ink">
   <PageHero
-    backgroundImage="/assets/technology/hero.png"
+    backgroundImage={cover || "/assets/technology/hero.png"}
     currentPath="/nasze-projekty/"
-    titleId="technology-title"
+    titleId="case-study-title"
+    overlayClass={cover ? "bg-surface-page-hero/75" : "bg-black/30"}
+    blurBackground={Boolean(cover)}
+    contentClass="mx-auto max-w-[760px]"
+    compact
   >
-    <div class="text-3xl text-primary mb-6">Nasze Projekty</div>
-    <h2 class="text-5xl md:text-7xl/22 font-bold text-center">
-      {caseStudy.title}
-    </h2>
+    <a
+      slot="before"
+      href="/nasze-projekty/"
+      class="self-start text-sm font-semibold text-white hover:underline"
+    >
+      Nasze projekty
+    </a>
+    {caseStudy.title}
   </PageHero>
 
-  <section class="relative bg-white py-16 lg:min-h-[780px]">
+  <section class="bg-white">
     <Container
-      class="flex flex-col items-center gap-14 px-6 sm:px-10"
-      padded={false}
+      max="content"
+      class="flex flex-col items-center gap-12 pb-16 pt-10 lg:pb-24 lg:pt-16"
     >
       {
-        caseStudy.img && (
-          <div class="rounded-lg overflow-hidden drop-shadow-2xl max-w-2/3">
-            <img
-              src={"/assets/case-studies/" + caseStudy.img}
-              alt="Platforma LyneoData prezentowana na ekranie"
-              class="relative z-10 object-contain rounded-lg scale-95 group-hover:scale-105 transition-transform duration-500"
-            />
-          </div>
+        cover && (
+          <img
+            src={cover}
+            alt="Platforma LyneoData prezentowana na ekranie"
+            class="w-full max-w-[1040px] rounded-lg border border-muted"
+          />
         )
       }
-      <div class="text-lg text-justify max-w-3/4">
-        <div
-          class="prose:font-poppins
-          prose-h3:font-bold prose-h3:text-primary prose-h3:text-6xl prose-h3:text-center prose-h3:mb-8 prose-h3:mt-16
-          prose-p:text-2xl/8 prose-p:mb-8 prose-p:last:mb-0
-          prose-li:list-disc prose-li:ml-8 prose-li:text-2xl prose-li:my-2
-          prose-ul:mb-4
-          prose-img:mt-20"
-        >
-          <slot />
-        </div>
-      </div>
+      <article
+        class="w-full max-w-[760px] text-base leading-[1.556] lg:text-lg
+        prose-h3:mb-4 prose-h3:mt-12 prose-h3:text-xl prose-h3:font-semibold prose-h3:leading-[1.3] prose-h3:text-ink prose-h3:first:mt-0 lg:prose-h3:text-2xl
+        prose-p:mb-4 prose-p:last:mb-0
+        prose-ul:mb-4 prose-ul:list-disc prose-ul:pl-6 prose-li:mb-3 prose-li:pl-1
+        prose-strong:font-semibold
+        prose-a:font-semibold prose-a:underline prose-a:underline-offset-4"
+      >
+        <slot />
+        {
+          caseStudy.cta && (
+            <div class="not-prose mt-8 flex flex-col gap-4">
+              <p class="font-semibold">{caseStudy.cta.text}</p>
+              <CtaLink
+                href={caseStudy.cta.href}
+                label={caseStudy.cta.label}
+                class="font-semibold"
+              />
+            </div>
+          )
+        }
+      </article>
     </Container>
   </section>
   <SiteFooter id="kontakt" />

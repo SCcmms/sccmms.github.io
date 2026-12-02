@@ -3,6 +3,11 @@ href: 'asystent-utrzymania-ruchu'
 order: 1
 title: 'Asystent utrzymania ruchu oparty na lokalnym modelu AI'
 img: 'ai-assistant.jpg'
+subtitle: 'Zbudowaliśmy i przetestowaliśmy asystenta, który łączy te źródła i odpowiada w kilka sekund. Działa na jednym serwerze z kartą GPU w infrastrukturze firmy, więc dane produkcyjne nie trafiają do zewnętrznych usług AI.'
+cta:
+  text: 'Chcesz sprawdzić, jak asystent poradzi sobie z danymi Twojego zakładu?'
+  label: 'Umów rozmowę'
+  href: 'mailto:biuro@lyneodata.com?subject=Asystent%20utrzymania%20ruchu'
 ---
 
 ### Wstęp
@@ -24,11 +29,11 @@ Asystent PdM działa na platformie danych przemysłowych Lyneodata. Użytkownik 
 - **Platforma wykrywa, asystent wyjaśnia.** Reguły i modele platformy wykrywają anomalie. Asystent tłumaczy alert, łączy go z historią napraw i dokumentacją, a potem proponuje kolejne kroki.
 - **Tylko odczyt.** Na obecnym etapie asystent nie kwituje alarmów, nie przesyła nastaw do urządzeń wykonawczych i niczego nie zapisuje sam. Zlecenie CMMS albo nowy próg alarmowy przygotowuje jako propozycję, którą zatwierdza człowiek.
 
-<div class="not-prose mx-auto my-16 max-w-[85%] overflow-hidden rounded-lg drop-shadow-2xl">
+<div class="not-prose my-12 xl:-mx-[140px]">
   <img
     src="/assets/case-studies/event-detection.jpg"
     alt="Detekcja zdarzeń w platformie LDP: typy zdarzeń obiektu z kategoriami alarm, ostrzeżenie i anomalia oraz regułami i modelami, które je wykrywają"
-    class="rounded-lg"
+    class="w-full rounded-lg border border-muted"
   />
 </div>
 
@@ -48,18 +53,18 @@ Asystent przejrzał historię sygnału z coraz większą rozdzielczością (doby
 
 ### Podsumowanie wyników pilotażu
 
-<dl class="not-prose my-12 grid gap-6 text-center md:grid-cols-3">
-  <div class="flex flex-col-reverse justify-end gap-3 rounded-lg border border-primary/30 bg-primary/5 p-8">
-    <dt class="text-lg">zadań rozwiązanych poprawnie przez najlepsze modele</dt>
-    <dd class="text-5xl font-bold text-primary">90–94%</dd>
+<dl class="not-prose border-t border-muted">
+  <div class="flex flex-col gap-1 border-b border-muted py-4 sm:flex-row sm:items-center sm:gap-6">
+    <dt class="sm:order-2">zadań rozwiązanych poprawnie przez najlepsze modele</dt>
+    <dd class="text-2xl font-semibold leading-[1.3] text-primary sm:order-1 sm:w-40 sm:shrink-0">90–94%</dd>
   </div>
-  <div class="flex flex-col-reverse justify-end gap-3 rounded-lg border border-primary/30 bg-primary/5 p-8">
-    <dt class="text-lg">typowy czas odpowiedzi (mediana), także przy 10 aktywnych użytkownikach</dt>
-    <dd class="text-5xl font-bold text-primary">ok. 9 s</dd>
+  <div class="flex flex-col gap-1 border-b border-muted py-4 sm:flex-row sm:items-center sm:gap-6">
+    <dt class="sm:order-2">typowy czas odpowiedzi (mediana), także przy 10 aktywnych użytkownikach</dt>
+    <dd class="text-2xl font-semibold leading-[1.3] text-primary sm:order-1 sm:w-40 sm:shrink-0">ok. 9 s</dd>
   </div>
-  <div class="flex flex-col-reverse justify-end gap-3 rounded-lg border border-primary/30 bg-primary/5 p-8">
-    <dt class="text-lg">odpowiedzi modeli ocenionych automatycznie w 87 scenariuszach testowych, z dodatkową ręczną weryfikacją wybranej próbki odpowiedzi</dt>
-    <dd class="text-5xl font-bold text-primary">ok. 4 tys.</dd>
+  <div class="flex flex-col gap-1 border-b border-muted py-4 sm:flex-row sm:items-center sm:gap-6">
+    <dt class="sm:order-2">odpowiedzi modeli ocenionych automatycznie w 87 scenariuszach testowych, z dodatkową ręczną weryfikacją wybranej próbki odpowiedzi</dt>
+    <dd class="text-2xl font-semibold leading-[1.3] text-primary sm:order-1 sm:w-40 sm:shrink-0">ok. 4 tys.</dd>
   </div>
 </dl>
 
@@ -73,5 +78,3 @@ Asystent przejrzał historię sygnału z coraz większą rozdzielczością (doby
 ### Co dalej
 
 Następny etap to kolejna faza testów i nowe zestawy narzędzi dla asystenta. Najważniejszy z nich to tryb autonomicznej pracy w tle. Asystent działa w nim jak „mózg” systemu: na bieżąco wyłapuje nieoczywiste powiązania między zdarzeniami, które wymagają zestawienia wielu źródeł danych różnego typu, i zgłasza je zespołowi utrzymania ruchu.
-
-Chcesz sprawdzić, jak asystent poradzi sobie z danymi Twojego zakładu? <a href="mailto:biuro@lyneodata.com?subject=Asystent%20utrzymania%20ruchu" class="font-semibold text-primary underline underline-offset-4 hover:text-brand-primary-hover">Umów rozmowę.</a>

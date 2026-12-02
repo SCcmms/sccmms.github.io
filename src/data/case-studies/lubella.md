@@ -1,6 +1,7 @@
 ---
 href: 'lubella'
 order: 2
+subtitle: 'W ramach projektu, którego liderem jest firma Aigorithmics, zespół LyneoData dostarczył i wdrożył w zakładzie produkcyjnym Lubelli platformę LDP, która integruje dane z linii produkcyjnej oraz z systemów MES i CMMS.'
 title: 'Lubella - integracja danych i wsparcie prowadzenia procesu'
 ---
 
@@ -38,12 +39,12 @@ Po uruchomieniu platformy już na wczesnym etapie wdrożenia analiza danych dost
 
 Projekt jest w fazie utrzymania i wsparcia gwarancyjnego, które obejmuje aktualizacje oprogramowania, kalibrację modułów analitycznych oraz wsparcie operatorów. Platforma została zaprojektowana tak, aby można ją było rozszerzyć na kolejne linie produkcyjne.
 
-<figure class="not-prose my-16 border-l-4 border-primary pl-8 text-left">
-  <blockquote class="text-2xl/9 italic">
+<figure class="not-prose my-12 border-l-4 border-primary pl-6">
+  <blockquote class="text-xl leading-[1.4] lg:text-2xl">
     <p>„Zespół LyneoData wykazał duże zaangażowanie w zrozumienie naszych procesów. Wdrożenie platformy LDP przyniosło nam korzyści już na starcie projektu, a w miarę kalibracji i doskonalenia modułów analitycznych widzimy realne perspektywy na kolejne. Owocna współpraca spowodowała, że planujemy kolejne wspólne przedsięwzięcia w naszym zakładzie.”</p>
   </blockquote>
-  <figcaption class="mt-6 text-xl">
-    <span class="block font-semibold text-primary">Mirosław Pastuszak</span>
+  <figcaption class="mt-4 text-sm">
+    <span class="block font-semibold">Mirosław Pastuszak</span>
     <span class="block">Dyrektor Zakładu Lublin</span>
   </figcaption>
 </figure>

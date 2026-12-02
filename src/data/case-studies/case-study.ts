@@ -5,4 +5,5 @@ export type CaseStudyType = {
   img?: string;
   note?: string;
   order: number;
+  cta?: { text: string; label: string; href: string };
 };

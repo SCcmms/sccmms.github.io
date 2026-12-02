@@ -24,11 +24,11 @@ W ramach projektu LyneoData rozbudowało silnik analityczny LyneoDataPlatform (L
 - modularności i dedykowanych dashboardów, które pozwalają na szybkie wdrożenie rozwiązania skrojonego pod potrzeby przedsiębiorstwa,
 - unifikacji danych oraz asystenta AI, które pozwalają na wyciąganie wiedzy z danych bez znajomości zaawansowanych technik programistycznych przy jednoczesnym braku ograniczeń narzędzi low-code czy flow-programming.
 
-<div class="not-prose mx-auto my-16 max-w-[85%] overflow-hidden rounded-lg drop-shadow-2xl">
+<div class="not-prose my-12 xl:-mx-[140px]">
   <img
     src="/assets/case-studies/ldp-booster-feature.jpg"
     alt="Podgląd cechy vibration-1m w strumieniowym silniku LDP: wykres wartości w czasie rzeczywistym z trybem Live"
-    class="rounded-lg"
+    class="w-full rounded-lg border border-muted"
   />
 </div>
 
@@ -40,10 +40,13 @@ Dzięki modularnej i otwartej strukturze oprogramowanie pozwala na łatwą integ
 
 Akceleracja była początkiem współpracy z firmą Aigorithmics, która zaowocowała dalszymi wspólnymi projektami realizowanymi dla jej klientów końcowych – w szczególności tam, gdzie potrzebne było pozyskiwanie i integracja danych z wielu źródeł w zakładach przemysłowych.
 
-#### Projekt dofinansowany ze środków Unii Europejskiej.
-
-#### Wartość projektu: 388 118,00
-
-#### Wartość wsparcia: 356 716,06
-
-![Dotacje](/assets/dotacje.png "Dotacje")
+<div class="not-prose mt-12 border-t border-muted pt-5 text-sm">
+  <p class="font-semibold">Projekt dofinansowany ze środków Unii Europejskiej.</p>
+  <p>Wartość projektu: 388 118,00</p>
+  <p>Wartość wsparcia: 356 716,06</p>
+  <img
+    src="/assets/dotacje.png"
+    alt="Fundusze Europejskie dla Nowoczesnej Gospodarki, Rzeczpospolita Polska, Dofinansowane przez Unię Europejską, DGA"
+    class="mt-5 w-full max-w-[640px]"
+  />
+</div>

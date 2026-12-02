@@ -11,6 +11,9 @@ const caseStudies = defineCollection({
     img: z.string().optional(),
     href: z.string(),
     order: z.number().int(),
+    cta: z
+      .object({ text: z.string(), label: z.string(), href: z.string() })
+      .optional(),
   }),
 });
 

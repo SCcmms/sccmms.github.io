@@ -9,6 +9,12 @@ interface Props {
   ariaLabel?: string;
   overlayClass?: string;
   headingClass?: string;
+  /** Shorter hero with a left-aligned title, used by the case study pages. */
+  compact?: boolean;
+  /** Blur the background, e.g. when it is a product screenshot (compact only). */
+  blurBackground?: boolean;
+  /** Extra classes for the compact title wrapper, e.g. to match a reading column. */
+  contentClass?: string;
 }
 
 const {
@@ -18,29 +24,72 @@ const {
   ariaLabel,
   overlayClass = "bg-black/10",
   headingClass = "text-[44px] tracking-[0.08em] sm:text-6xl md:text-7xl xl:text-[90px]",
+  compact = false,
+  blurBackground = false,
+  contentClass,
 } = Astro.props;
 ---
 
-<section
-  class="relative min-h-[720px] overflow-hidden bg-surface-page-hero object-cover lg:bg-cover bg-center bg-no-repeat text-white lg:min-h-[810px]"
-  style={`background-image: url('${backgroundImage}')`}
-  aria-labelledby={titleId}
->
-  <div class:list={["absolute inset-0", overlayClass]}></div>
-
-  <SiteHeader currentPath={currentPath} />
-
-  <Container
-    max="pageHero"
-    class="relative z-10 flex min-h-[500px] flex-col items-center justify-center pb-20 pt-20 text-center lg:min-h-[620px] lg:pt-12"
-  >
-    <h1
-      id={titleId}
-      aria-label={ariaLabel}
-      class:list={["font-bold uppercase leading-none text-white", headingClass]}
+{
+  compact ? (
+    <section
+      class="relative min-h-[300px] overflow-hidden bg-surface-page-hero text-white lg:min-h-[400px]"
+      aria-labelledby={titleId}
     >
-      <slot />
-    </h1>
-    <slot name="subtitle" />
-  </Container>
-</section>
+      <div
+        class:list={[
+          "absolute inset-0 bg-cover bg-center bg-no-repeat",
+          blurBackground && "scale-105 blur-sm",
+        ]}
+        style={`background-image: url('${backgroundImage}')`}
+        aria-hidden="true"
+      />
+      <div class:list={["absolute inset-0", overlayClass]} />
+
+      <SiteHeader currentPath={currentPath} />
+
+      <Container
+        max="content"
+        class="relative z-10 pb-16 pt-12 lg:pb-20 lg:pt-24"
+      >
+        <div class:list={["flex flex-col gap-3", contentClass]}>
+          <slot name="before" />
+          <h1
+            id={titleId}
+            aria-label={ariaLabel}
+            class="font-poppins text-[32px] font-semibold leading-[1.2] text-white lg:text-[40px]"
+          >
+            <slot />
+          </h1>
+        </div>
+      </Container>
+    </section>
+  ) : (
+    <section
+      class="relative min-h-[720px] overflow-hidden bg-surface-page-hero object-cover lg:bg-cover bg-center bg-no-repeat text-white lg:min-h-[810px]"
+      style={`background-image: url('${backgroundImage}')`}
+      aria-labelledby={titleId}
+    >
+      <div class:list={["absolute inset-0", overlayClass]} />
+
+      <SiteHeader currentPath={currentPath} />
+
+      <Container
+        max="pageHero"
+        class="relative z-10 flex min-h-[500px] flex-col items-center justify-center pb-20 pt-20 text-center lg:min-h-[620px] lg:pt-12"
+      >
+        <h1
+          id={titleId}
+          aria-label={ariaLabel}
+          class:list={[
+            "font-bold uppercase leading-none text-white",
+            headingClass,
+          ]}
+        >
+          <slot />
+        </h1>
+        <slot name="subtitle" />
+      </Container>
+    </section>
+  )
+}

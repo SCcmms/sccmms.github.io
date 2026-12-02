@@ -2,7 +2,7 @@
 href: 'platform-ai'
 order: 4
 title: 'Platforma AI do onboardingu danych - akceleracja z Odbiorcą Technologii'
-subtitle: ''
+subtitle: 'LYNEODATA realizuje dla Aleet projekt platformy wykorzystującej sztuczną inteligencję do automatyzacji onboardingu danych klientów.'
 note: 'Projekt jest realizowany w ramach przedsięwzięcia „Działanie 2.28 Startup Booster Poland w ramach 2. Priorytetu FENG – Środowisko sprzyjające innowacjom”, na podstawie umowy nr 29/AB/U.'
 img: 'projekt.jpg'
 ---
