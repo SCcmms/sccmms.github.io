@@ -4,6 +4,8 @@ export interface WorkStep {
   body: string;
   image: string;
   imageAlt: string;
+  /** Light UI screenshot that needs a hairline border on white backgrounds. */
+  screenshot?: boolean;
   reverse?: boolean;
 }
 
@@ -28,8 +30,10 @@ export const workSteps: WorkStep[] = [
     eyebrow: "Wykorzystaj potencjał",
     title: ["Platformy", "LyneoData"],
     body: "LyneoData Platform porządkuje rozproszone informacje, łączy je z kontekstem operacyjnym i udostępnia zespołom przemysłowym w formie gotowej do analizy oraz podejmowania decyzji.",
-    image: "/assets/home/work-platform.png",
-    imageAlt: "Wizualizacja danych w chmurze na urządzeniu mobilnym",
+    image: "/assets/home/ldp-platform.png",
+    imageAlt:
+      "Widok obiektu w LyneoData Platform: wskaźniki KPI, zdarzenia wymagające uwagi i informacje o pompie",
+    screenshot: true,
     reverse: true,
   },
   {

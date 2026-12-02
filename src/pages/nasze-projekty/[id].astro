@@ -21,7 +21,7 @@ const page = pageMetadata.caseStudy;
   title={caseStudy.data.title}
   description={caseStudy.data.note || page.description}
   path={"nasze-projekty/" + caseStudy.data.href}
-  image={caseStudy.data.img}
+  image={"/assets/case-studies/" + caseStudy.data.img}
 >
   <CaseStudy caseStudy={caseStudy.data} body={caseStudy.body}>
     <Content />
